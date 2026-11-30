@@ -66,7 +66,7 @@ function Index() {
           <p className="mx-auto mt-4 max-w-xl text-lg opacity-90">Enter your employee ID to generate your verified Ray Advertising virtual office ID card.</p>
           <form onSubmit={submit} className="mx-auto mt-8 flex max-w-lg flex-col gap-3 sm:flex-row">
             <label htmlFor="emp" className="sr-only">Employee ID</label>
-            <input ref={inputRef} id="emp" value={id} onChange={(e) => { setId(e.target.value); setInputError(false); }} placeholder="e.g. RAY-1001" maxLength={40}
+            <input ref={inputRef} id="emp" value={id} onChange={(e) => { setId(e.target.value); setInputError(false); }} placeholder="e.g. RA-1005" maxLength={40}
               aria-invalid={inputError} aria-describedby={inputError ? "employee-id-error" : undefined}
               className="h-12 flex-1 rounded-md bg-white-token px-4 text-navy outline-hidden ring-teal focus:ring-3" />
             <Button type="submit" disabled={m.isPending} className="h-12 rounded-md bg-teal px-6 font-semibold text-navy hover:bg-teal/90 disabled:opacity-60">
@@ -117,7 +117,7 @@ function Index() {
                   </div>
                 </div>
                 <dl className="relative mt-8 grid grid-cols-2 gap-x-6 gap-y-4 text-sm">
-                  {[["Employee ID", res.employee.id], ["Department", res.employee.department], ["Office", res.employee.office], ["Member Since", fmt(res.employee.joined)], ["Issued", fmt(res.issued)], ["Valid Until", fmt(res.employee.validUntil)]].map(([k, v]) => (
+                  {[["Employee ID", res.employee.id], ["Department", res.employee.department], ["Office", res.employee.office], ["Issued", fmt(res.issued)], ["Valid Until", fmt(res.employee.validUntil)]].map(([k, v]) => (
                     <div key={k}><dt className="text-[10px] uppercase tracking-[0.2em] opacity-60">{k}</dt><dd className="mt-0.5 font-semibold">{v}</dd></div>
                   ))}
                 </dl>

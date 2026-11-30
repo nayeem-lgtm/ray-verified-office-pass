@@ -35,9 +35,9 @@ describe("Employee ID request", () => {
   it("submits a trimmed ID and brings the returned result into view", async () => {
     lookup.mockResolvedValue({ found: false });
     openForm();
-    fireEvent.change(screen.getByRole("textbox", { name: "Employee ID" }), { target: { value: " RAY-1001 " } });
+    fireEvent.change(screen.getByRole("textbox", { name: "Employee ID" }), { target: { value: " RA-1005 " } });
     fireEvent.click(screen.getByRole("button", { name: "Get My ID" }));
-    await waitFor(() => expect(lookup).toHaveBeenCalledWith({ data: { employeeId: "RAY-1001" } }));
+    await waitFor(() => expect(lookup).toHaveBeenCalledWith({ data: { employeeId: "RA-1005" } }));
     await waitFor(() => expect(HTMLElement.prototype.scrollIntoView).toHaveBeenCalled());
     expect(screen.getByRole("region", { name: "Employee ID result" })).toHaveFocus();
   });

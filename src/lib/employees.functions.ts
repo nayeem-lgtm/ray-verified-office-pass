@@ -7,6 +7,6 @@ export const lookupEmployee = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const emp = findEmployee(data.employeeId);
     if (!emp) return { found: false as const };
-    const issued = new Date().toISOString().slice(0, 10);
+    const issued = emp.issued;
     return { found: true as const, employee: emp, issued, verificationCode: `VO-${emp.id.replace(/\W/g, "")}-${issued.replace(/-/g, "")}` };
   });
