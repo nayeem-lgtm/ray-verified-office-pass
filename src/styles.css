@@ -69,6 +69,7 @@
   --color-white-token: var(--white-token);
   --color-teal: var(--teal);
   --color-wallet: var(--wallet);
+  --color-gold: var(--gold);
   --color-verified: var(--verified);
   --color-verified-foreground: var(--verified-foreground);
   --color-sidebar: var(--sidebar);
@@ -88,7 +89,8 @@
   --on-navy: oklch(0.99 0 0);
   --white-token: oklch(1 0 0);
   --teal: oklch(0.76 0.1 195);
-  --wallet: oklch(0.15 0 0);
+  --wallet: oklch(0.12 0 0);
+  --gold: oklch(0.83 0.11 85);
   --verified: oklch(0.94 0.06 155);
   --verified-foreground: oklch(0.4 0.12 155);
   --background: oklch(1 0 0);
@@ -177,4 +179,20 @@
 }
 @media print {
   header, footer, form, section:first-of-type > p, h1 { display: none !important; }
+}
+
+@utility bg-card-premium {
+  background: radial-gradient(120% 80% at 0% 0%, oklch(0.32 0.1 255), transparent 60%), linear-gradient(145deg, oklch(0.2 0.07 262), oklch(0.12 0.04 265));
+}
+@utility bg-gold-gradient {
+  background: linear-gradient(135deg, oklch(0.9 0.09 90), var(--gold) 50%, oklch(0.68 0.12 70));
+}
+@utility shadow-card-premium {
+  box-shadow: 0 40px 80px -30px color-mix(in oklab, var(--navy) 70%, transparent), 0 0 0 1px color-mix(in oklab, var(--gold) 15%, transparent) inset;
+}
+@utility shadow-wallet {
+  box-shadow: 0 12px 30px -12px oklch(0 0 0 / 60%);
+}
+.sheen {
+  background: linear-gradient(115deg, transparent 30%, oklch(1 0 0 / 8%) 45%, transparent 60%);
 }

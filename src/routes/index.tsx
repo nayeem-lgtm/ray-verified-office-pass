@@ -2,9 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation } from "@tanstack/react-query";
 import { useState, type FormEvent } from "react";
-import { BadgeCheck, Printer, ShieldCheck, Wallet, XCircle } from "lucide-react";
+import { BadgeCheck, Printer, ShieldCheck, XCircle } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { WalletButtons } from "@/components/WalletButtons";
 import { lookupEmployee } from "@/lib/employees.functions";
 
 export const Route = createFileRoute("/")({
@@ -59,37 +60,36 @@ function Index() {
             </div>
           )}
           {res?.found && (
-            <div className="mx-auto max-w-sm">
-              <div id="id-card" className="overflow-hidden rounded-2xl bg-card shadow-2xl ring-1 ring-border">
-                <div className="bg-hero px-6 py-5 text-center">
-                  <img src="https://www.rayadvertising.com/static/images/Assets/Logo-118.webp" alt="Ray Advertising" className="mx-auto h-12" />
-                  <p className="mt-2 text-xs font-semibold uppercase tracking-[0.25em] text-on-navy">Virtual Office ID</p>
+            <div className="mx-auto max-w-md">
+              <div id="id-card" className="relative overflow-hidden rounded-[28px] bg-card-premium p-7 text-on-navy shadow-card-premium ring-1 ring-white-token/15">
+                <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-teal/25 blur-3xl" />
+                <div aria-hidden className="pointer-events-none absolute -bottom-28 -left-20 size-72 rounded-full bg-gold/15 blur-3xl" />
+                <div aria-hidden className="sheen pointer-events-none absolute inset-0" />
+                <div className="relative flex items-center justify-between">
+                  <img src="https://www.rayadvertising.com/static/images/Assets/Logo-118.webp" alt="Ray Advertising" className="h-10" />
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-gold">Virtual Office</span>
                 </div>
-                <div className="px-6 pb-6 text-center">
-                  <div className="mx-auto -mt-0 mt-5 grid size-24 place-items-center rounded-full bg-navy text-3xl font-bold text-on-navy ring-4 ring-teal">{initials(res.employee.name)}</div>
-                  <h2 className="mt-4 text-2xl font-bold text-navy">{res.employee.name}</h2>
-                  <p className="text-muted-foreground">{res.employee.title}</p>
-                  <span className="mt-3 inline-flex items-center gap-1 rounded-full bg-verified px-3 py-1 text-sm font-semibold text-verified-foreground">
-                    <BadgeCheck className="size-4" /> Verified Employee
-                  </span>
-                  <dl className="mt-5 grid grid-cols-2 gap-3 text-left text-sm">
-                    {[["Employee ID", res.employee.id], ["Department", res.employee.department], ["Office", res.employee.office], ["Joined", fmt(res.employee.joined)], ["Issued", fmt(res.issued)], ["Valid Until", fmt(res.employee.validUntil)]].map(([k, v]) => (
-                      <div key={k} className="rounded-md bg-muted p-2"><dt className="text-xs text-muted-foreground">{k}</dt><dd className="font-semibold text-navy">{v}</dd></div>
-                    ))}
-                  </dl>
-                  <div className="mt-5 flex items-center justify-center gap-2 border-t pt-4 text-xs text-muted-foreground">
-                    <ShieldCheck className="size-4 text-teal" /> Verification code: <span className="font-mono font-semibold text-navy">{res.verificationCode}</span>
+                <div className="relative mt-8 flex items-center gap-5">
+                  <div className="grid size-20 shrink-0 place-items-center rounded-2xl bg-gold-gradient text-2xl font-bold text-navy shadow-lg">{initials(res.employee.name)}</div>
+                  <div className="min-w-0">
+                    <h2 className="truncate text-2xl font-bold">{res.employee.name}</h2>
+                    <p className="truncate text-sm opacity-75">{res.employee.title}</p>
+                    <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-teal/15 px-2.5 py-0.5 text-xs font-semibold text-teal ring-1 ring-teal/40">
+                      <BadgeCheck className="size-3.5" /> Verified Employee
+                    </span>
                   </div>
                 </div>
+                <dl className="relative mt-8 grid grid-cols-2 gap-x-6 gap-y-4 text-sm">
+                  {[["Employee ID", res.employee.id], ["Department", res.employee.department], ["Office", res.employee.office], ["Member Since", fmt(res.employee.joined)], ["Issued", fmt(res.issued)], ["Valid Until", fmt(res.employee.validUntil)]].map(([k, v]) => (
+                    <div key={k}><dt className="text-[10px] uppercase tracking-[0.2em] opacity-60">{k}</dt><dd className="mt-0.5 font-semibold">{v}</dd></div>
+                  ))}
+                </dl>
+                <div className="relative mt-7 flex items-center justify-between border-t border-white-token/15 pt-4">
+                  <div className="flex items-center gap-2 text-xs opacity-80"><ShieldCheck className="size-4 text-teal" /> Authenticated</div>
+                  <span className="font-mono text-xs tracking-wider text-gold">{res.verificationCode}</span>
+                </div>
               </div>
-              <div className="mt-5 grid gap-3 print:hidden sm:grid-cols-2">
-                {(["Apple Wallet", "Google Wallet"] as const).map((w) => (
-                  <button key={w} type="button" onClick={() => setWalletNote(`${w} passes are coming soon. Use Print / Save ID for now.`)}
-                    className="flex items-center justify-center gap-2 rounded-xl bg-wallet px-4 py-3 text-sm font-semibold text-on-navy">
-                    <Wallet className="size-5" /> Add to {w}
-                  </button>
-                ))}
-              </div>
+              <WalletButtons onPick={(w) => setWalletNote(`${w} passes are coming soon. Use Print / Save ID for now.`)} />
               {walletNote && <p role="status" className="mt-3 text-center text-sm text-muted-foreground print:hidden">{walletNote}</p>}
               <button type="button" onClick={() => window.print()} className="mx-auto mt-4 flex items-center gap-2 rounded-md bg-navy px-5 py-2.5 font-semibold text-on-navy print:hidden">
                 <Printer className="size-4" /> Print / Save ID

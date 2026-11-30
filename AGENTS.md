@@ -31,3 +31,5 @@ use the editor.
 
 - Header/footer mirror rayadvertising.com and link to its absolute URLs; why: the user wants them identical and working.
 - Employee records are looked up server-side (src/lib/employees.*); why: the full list must never ship to the browser.
+
+- Wallet buttons follow Apple/Google badge style (black, official logos); why: user wants them premium and recognisable.
