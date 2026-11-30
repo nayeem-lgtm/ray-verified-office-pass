@@ -101,7 +101,7 @@ function Index() {
                   <p className="mt-0.5 text-sm font-medium text-muted-foreground">{res.employee.title}</p>
                   <div className="mt-3 h-0.5 w-10 bg-teal" />
                   <dl className="mt-3 grid w-full grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-left text-xs">
-                    {[["ID No", res.employee.id], ["Dept", res.employee.department], ["Issued", fmt(res.issued)], ["Expires", fmt(res.employee.validUntil)]].map(([k, v]) => (
+                    {[["ID No", res.employee.id], ["Dept", res.employee.department], ["DOB", fmt(res.employee.dob)], ["Phone", res.employee.phone], ["Issued", fmt(res.issued)], ["Expires", fmt(res.employee.validUntil)]].map(([k, v]) => (
                       <div key={k} className="contents"><dt className="font-semibold uppercase text-muted-foreground">{k}</dt><dd className="font-semibold text-navy">: {v}</dd></div>
                     ))}
                   </dl>
