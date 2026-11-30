@@ -1,11 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation } from "@tanstack/react-query";
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { BadgeCheck, Printer, ShieldCheck, XCircle } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { WalletButtons } from "@/components/WalletButtons";
+import { Button } from "@/components/ui/button";
 import { lookupEmployee } from "@/lib/employees.functions";
 
 export const Route = createFileRoute("/")({
@@ -27,10 +28,33 @@ const fmt = (d: string) => new Date(d + "T00:00:00").toLocaleDateString("en-US",
 function Index() {
   const [id, setId] = useState("");
   const [walletNote, setWalletNote] = useState<string | null>(null);
+  const [inputError, setInputError] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const resultRef = useRef<HTMLElement>(null);
   const lookup = useServerFn(lookupEmployee);
   const m = useMutation({ mutationFn: (employeeId: string) => lookup({ data: { employeeId } }) });
-  const submit = (e: FormEvent) => { e.preventDefault(); setWalletNote(null); if (id.trim()) m.mutate(id.trim()); };
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    if (m.isPending) return;
+    setWalletNote(null);
+    m.reset();
+    const employeeId = id.trim();
+    setInputError(!employeeId);
+    if (!employeeId) {
+      inputRef.current?.focus();
+      return;
+    }
+    m.mutate(employeeId);
+  };
   const res = m.data;
+  useEffect(() => {
+    if (!m.isSuccess && !m.isError) return;
+    resultRef.current?.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+      block: "start",
+    });
+    resultRef.current?.focus({ preventScroll: true });
+  }, [m.isSuccess, m.isError, m.submittedAt]);
 
   return (
     <div className="flex min-h-screen flex-col bg-background font-sans">
@@ -42,16 +66,18 @@ function Index() {
           <p className="mx-auto mt-4 max-w-xl text-lg opacity-90">Enter your employee ID to generate your verified Ray Advertising virtual office ID card.</p>
           <form onSubmit={submit} className="mx-auto mt-8 flex max-w-lg flex-col gap-3 sm:flex-row">
             <label htmlFor="emp" className="sr-only">Employee ID</label>
-            <input id="emp" value={id} onChange={(e) => setId(e.target.value)} placeholder="e.g. RAY-1001" maxLength={40}
+            <input ref={inputRef} id="emp" value={id} onChange={(e) => { setId(e.target.value); setInputError(false); }} placeholder="e.g. RAY-1001" maxLength={40}
+              aria-invalid={inputError} aria-describedby={inputError ? "employee-id-error" : undefined}
               className="h-12 flex-1 rounded-md bg-white-token px-4 text-navy outline-hidden ring-teal focus:ring-3" />
-            <button type="submit" disabled={m.isPending} className="h-12 rounded-md bg-teal px-6 font-semibold text-navy disabled:opacity-60">
+            <Button type="submit" disabled={m.isPending} className="h-12 rounded-md bg-teal px-6 font-semibold text-navy hover:bg-teal/90 disabled:opacity-60">
               {m.isPending ? "Verifying…" : "Get My ID"}
-            </button>
+            </Button>
           </form>
+          {inputError && <p id="employee-id-error" role="alert" className="mx-auto mt-3 max-w-lg text-sm text-on-navy">Please enter your employee ID.</p>}
         </section>
 
-        <section className="-mt-12 px-4 pb-20">
-          {m.isError && <p className="mx-auto max-w-md rounded-lg bg-card p-6 text-center shadow-lg">Something went wrong. Please try again.</p>}
+        <section ref={resultRef} tabIndex={-1} aria-label="Employee ID result" aria-live="polite" aria-busy={m.isPending} className="-mt-12 scroll-mt-28 px-4 pb-20 outline-none">
+          {m.isError && <p role="alert" className="mx-auto max-w-md rounded-lg bg-card p-6 text-center shadow-lg">We couldn’t verify your ID right now. Please try again.</p>}
           {res && !res.found && (
             <div className="mx-auto flex max-w-md items-center gap-3 rounded-lg border bg-card p-6 shadow-lg">
               <XCircle className="size-8 shrink-0 text-destructive" />
