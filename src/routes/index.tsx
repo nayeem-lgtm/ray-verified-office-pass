@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation } from "@tanstack/react-query";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { BadgeCheck, Printer, ShieldCheck, XCircle } from "lucide-react";
+import { Printer, ShieldCheck, XCircle } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { WalletButtons } from "@/components/WalletButtons";
@@ -86,44 +86,34 @@ function Index() {
           )}
           {res?.found && (
             <div className="mx-auto max-w-md">
-              <div id="id-card" className="relative overflow-hidden rounded-[28px] bg-card-premium p-7 text-on-navy shadow-card-premium ring-1 ring-white-token/15">
-                <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-teal/25 blur-3xl" />
-                <div aria-hidden className="pointer-events-none absolute -bottom-28 -left-20 size-72 rounded-full bg-gold/15 blur-3xl" />
-                <div aria-hidden className="sheen pointer-events-none absolute inset-0" />
-                <div className="relative flex items-center justify-between">
-                  <img src="https://www.rayadvertising.com/static/images/Assets/Logo-118.webp" alt="Ray Advertising" className="h-10" />
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-gold">Virtual Office</span>
-                </div>
-                <div className="relative mt-8 flex items-center gap-5">
-                  <div className="relative shrink-0">
-                    <img
-                      src={res.employee.photo}
-                      alt={`Photo of ${res.employee.name}`}
-                      width={1024}
-                      height={1024}
-                      loading="lazy"
-                      className="size-20 shrink-0 rounded-2xl object-cover shadow-lg ring-2 ring-gold/60"
-                    />
-                    <span aria-hidden className="absolute -bottom-1.5 -right-1.5 grid size-6 place-items-center rounded-full bg-teal ring-2 ring-navy-deep">
-                      <BadgeCheck className="size-3.5 text-navy" />
-                    </span>
-                  </div>
-                  <div className="min-w-0">
-                    <h2 className="truncate text-2xl font-bold">{res.employee.name}</h2>
-                    <p className="truncate text-sm opacity-75">{res.employee.title}</p>
-                    <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-teal/15 px-2.5 py-0.5 text-xs font-semibold text-teal ring-1 ring-teal/40">
-                      <BadgeCheck className="size-3.5" /> Verified Employee
-                    </span>
+              <div id="id-card" className="relative mx-auto aspect-[54/86] w-full max-w-[340px] overflow-hidden rounded-2xl bg-card text-card-foreground shadow-2xl ring-1 ring-border">
+                <div className="relative bg-navy px-6 pb-14 pt-5 text-on-navy">
+                  <div aria-hidden className="mx-auto mb-4 h-2.5 w-16 rounded-full bg-background/90 ring-1 ring-border" />
+                  <div className="flex items-center justify-between">
+                    <img src="https://www.rayadvertising.com/static/images/Assets/Logo-118.webp" alt="Ray Advertising" className="h-8" />
+                    <span className="text-[9px] font-semibold uppercase tracking-[0.2em] opacity-80">Employee ID</span>
                   </div>
                 </div>
-                <dl className="relative mt-8 grid grid-cols-2 gap-x-6 gap-y-4 text-sm">
-                  {[["Employee ID", res.employee.id], ["Department", res.employee.department], ["Office", res.employee.office], ["Issued", fmt(res.issued)], ["Valid Until", fmt(res.employee.validUntil)]].map(([k, v]) => (
-                    <div key={k}><dt className="text-[10px] uppercase tracking-[0.2em] opacity-60">{k}</dt><dd className="mt-0.5 font-semibold">{v}</dd></div>
-                  ))}
-                </dl>
-                <div className="relative mt-7 flex items-center justify-between border-t border-white-token/15 pt-4">
-                  <div className="flex items-center gap-2 text-xs opacity-80"><ShieldCheck className="size-4 text-teal" /> Authenticated</div>
-                  <span className="font-mono text-xs tracking-wider text-gold">{res.verificationCode}</span>
+                <div className="relative -mt-11 flex flex-col items-center px-6 text-center">
+                  <img src={res.employee.photo} alt={`Photo of ${res.employee.name}`} width={512} height={512} loading="lazy"
+                    className="size-28 rounded-md border-4 border-card object-cover shadow-md" />
+                  <h2 className="mt-3 text-xl font-bold uppercase leading-tight tracking-wide text-navy">{res.employee.name}</h2>
+                  <p className="mt-0.5 text-sm font-medium text-muted-foreground">{res.employee.title}</p>
+                  <div className="mt-3 h-0.5 w-10 bg-teal" />
+                  <dl className="mt-3 grid w-full grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-left text-xs">
+                    {[["ID No", res.employee.id], ["Dept", res.employee.department], ["Issued", fmt(res.issued)], ["Expires", fmt(res.employee.validUntil)]].map(([k, v]) => (
+                      <div key={k} className="contents"><dt className="font-semibold uppercase text-muted-foreground">{k}</dt><dd className="font-semibold text-navy">: {v}</dd></div>
+                    ))}
+                  </dl>
+                </div>
+                <div className="absolute inset-x-0 bottom-0 bg-muted px-6 pb-3 pt-2.5">
+                  <div aria-hidden className="flex h-7 items-stretch justify-center gap-px">
+                    {Array.from(res.verificationCode).flatMap((c, i) => { const n = c.charCodeAt(0); return [<span key={i + "a"} className="bg-foreground" style={{ width: (n % 3) + 1 }} />, <span key={i + "b"} style={{ width: ((n >> 2) % 2) + 1 }} />]; })}
+                  </div>
+                  <div className="mt-1 flex items-center justify-between text-[9px] text-muted-foreground">
+                    <span className="flex items-center gap-1"><ShieldCheck className="size-3 text-verified-foreground" /> Verified employee</span>
+                    <span className="font-mono">{res.verificationCode}</span>
+                  </div>
                 </div>
               </div>
               <WalletButtons onPick={(w) => setWalletNote(`${w} passes are coming soon. Use Print / Save ID for now.`)} />
