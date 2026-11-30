@@ -23,7 +23,6 @@ export const Route = createFileRoute("/")({
 });
 
 const fmt = (d: string) => new Date(d + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-const initials = (n: string) => n.split(" ").map((p) => p[0] ?? "").join("").slice(0, 2);
 
 function Index() {
   const [id, setId] = useState("");
@@ -70,7 +69,19 @@ function Index() {
                   <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-gold">Virtual Office</span>
                 </div>
                 <div className="relative mt-8 flex items-center gap-5">
-                  <div className="grid size-20 shrink-0 place-items-center rounded-2xl bg-gold-gradient text-2xl font-bold text-navy shadow-lg">{initials(res.employee.name)}</div>
+                  <div className="relative shrink-0">
+                    <img
+                      src={res.employee.photo}
+                      alt={`Photo of ${res.employee.name}`}
+                      width={1024}
+                      height={1024}
+                      loading="lazy"
+                      className="size-20 shrink-0 rounded-2xl object-cover shadow-lg ring-2 ring-gold/60"
+                    />
+                    <span aria-hidden className="absolute -bottom-1.5 -right-1.5 grid size-6 place-items-center rounded-full bg-teal ring-2 ring-navy-deep">
+                      <BadgeCheck className="size-3.5 text-navy" />
+                    </span>
+                  </div>
                   <div className="min-w-0">
                     <h2 className="truncate text-2xl font-bold">{res.employee.name}</h2>
                     <p className="truncate text-sm opacity-75">{res.employee.title}</p>
