@@ -1,1 +1,1 @@
-- [ ] Make Apple/Google Wallet buttons create real passes (waiting on wallet accounts)
+- [ ] Make Apple/Google Wallet buttons create real passes (waiting on the user adding wallet keys)
