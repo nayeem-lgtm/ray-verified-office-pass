@@ -68,6 +68,7 @@
   --color-on-navy: var(--on-navy);
   --color-white-token: var(--white-token);
   --color-teal: var(--teal);
+  --color-wallet: var(--wallet);
   --color-verified: var(--verified);
   --color-verified-foreground: var(--verified-foreground);
   --color-sidebar: var(--sidebar);
@@ -87,6 +88,7 @@
   --on-navy: oklch(0.99 0 0);
   --white-token: oklch(1 0 0);
   --teal: oklch(0.76 0.1 195);
+  --wallet: oklch(0.15 0 0);
   --verified: oklch(0.94 0.06 155);
   --verified-foreground: oklch(0.4 0.12 155);
   --background: oklch(1 0 0);

@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation } from "@tanstack/react-query";
 import { useState, type FormEvent } from "react";
-import { BadgeCheck, Printer, ShieldCheck, XCircle } from "lucide-react";
+import { BadgeCheck, Printer, ShieldCheck, Wallet, XCircle } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { lookupEmployee } from "@/lib/employees.functions";
@@ -26,9 +26,10 @@ const initials = (n: string) => n.split(" ").map((p) => p[0] ?? "").join("").sli
 
 function Index() {
   const [id, setId] = useState("");
+  const [walletNote, setWalletNote] = useState<string | null>(null);
   const lookup = useServerFn(lookupEmployee);
   const m = useMutation({ mutationFn: (employeeId: string) => lookup({ data: { employeeId } }) });
-  const submit = (e: FormEvent) => { e.preventDefault(); if (id.trim()) m.mutate(id.trim()); };
+  const submit = (e: FormEvent) => { e.preventDefault(); setWalletNote(null); if (id.trim()) m.mutate(id.trim()); };
   const res = m.data;
 
   return (
@@ -81,7 +82,16 @@ function Index() {
                   </div>
                 </div>
               </div>
-              <button type="button" onClick={() => window.print()} className="mx-auto mt-5 flex items-center gap-2 rounded-md bg-navy px-5 py-2.5 font-semibold text-on-navy print:hidden">
+              <div className="mt-5 grid gap-3 print:hidden sm:grid-cols-2">
+                {(["Apple Wallet", "Google Wallet"] as const).map((w) => (
+                  <button key={w} type="button" onClick={() => setWalletNote(`${w} passes are coming soon. Use Print / Save ID for now.`)}
+                    className="flex items-center justify-center gap-2 rounded-xl bg-wallet px-4 py-3 text-sm font-semibold text-on-navy">
+                    <Wallet className="size-5" /> Add to {w}
+                  </button>
+                ))}
+              </div>
+              {walletNote && <p role="status" className="mt-3 text-center text-sm text-muted-foreground print:hidden">{walletNote}</p>}
+              <button type="button" onClick={() => window.print()} className="mx-auto mt-4 flex items-center gap-2 rounded-md bg-navy px-5 py-2.5 font-semibold text-on-navy print:hidden">
                 <Printer className="size-4" /> Print / Save ID
               </button>
             </div>
