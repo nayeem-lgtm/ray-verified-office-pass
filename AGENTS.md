@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Header/footer mirror rayadvertising.com and link to its absolute URLs; why: the user wants them identical and working.
+- Employee records are looked up server-side (src/lib/employees.*); why: the full list must never ship to the browser.
