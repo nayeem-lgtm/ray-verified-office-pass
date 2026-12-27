@@ -1,1 +1,3 @@
+- [x] Match the live Ray header/footer and check page controls.
+- [x] Refine wallet buttons using official Google artwork and clear availability messaging.
 - [ ] Make Apple/Google Wallet buttons create real passes (waiting on the user adding wallet keys)

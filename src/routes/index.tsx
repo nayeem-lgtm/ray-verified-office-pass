@@ -59,7 +59,7 @@ function Index() {
   return (
     <div className="flex min-h-screen flex-col bg-background font-sans">
       <SiteHeader />
-      <main id="main-content" className="flex-1">
+      <main id="main-content" className="flex-1 pt-20 sm:pt-24">
         <section className="bg-hero relative px-4 pb-20 pt-14 text-center text-foreground sm:pt-20">
           <div aria-hidden="true" className="portal-grid pointer-events-none absolute inset-0 opacity-60" /><div className="relative"><p className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-primary">Employee Portal</p>
           <h1 className="mx-auto mt-4 max-w-3xl text-4xl font-semibold leading-[1.12] tracking-tight sm:text-5xl">Request Your<br /><span className="text-primary">Virtual Office ID</span></h1>
@@ -118,7 +118,7 @@ function Index() {
                   </div>
                 </div>
               </div>
-              <WalletButtons onPick={(w) => setWalletNote(`${w} passes are coming soon. Use Print / Save ID for now.`)} />
+              <WalletButtons onPick={(w) => setWalletNote(`${w} is not connected yet. Your company needs to finish wallet setup before you can add this ID. Use Print / Save ID for now.`)} />
               {walletNote && <p role="status" className="mt-3 text-center text-sm text-muted-foreground print:hidden">{walletNote}</p>}
               <button type="button" onClick={() => window.print()} className="mx-auto mt-4 flex items-center gap-2 rounded-lg border bg-card px-5 py-2.5 text-sm font-semibold text-foreground hover:bg-muted print:hidden">
                 <Printer className="size-4" /> Print / Save ID

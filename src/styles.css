@@ -65,6 +65,10 @@
   --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, monospace;
   --color-footer: var(--footer);
+  --color-nav-surface: var(--nav-surface);
+  --color-nav-muted: var(--nav-muted);
+  --color-call: var(--call);
+  --color-call-foreground: var(--call-foreground);
   --color-navy: var(--navy);
   --color-navy-deep: var(--navy-deep);
   --color-on-navy: var(--on-navy);
@@ -86,6 +90,10 @@
 
 :root {
   --footer: oklch(99.4% 0.003 285);
+  --nav-surface: oklch(98% 0.004 285);
+  --nav-muted: oklch(55% 0.012 285);
+  --call: oklch(56% 0.115 180);
+  --call-foreground: oklch(97.5% 0.018 180);
   --radius: 0.625rem;
   --navy: oklch(24% 0.02 285);
   --navy-deep: oklch(18% 0.018 295);
@@ -133,6 +141,10 @@
 .dark {
   color-scheme: dark;
   --footer: oklch(21% 0.02 295);
+  --nav-surface: oklch(20% 0.02 295);
+  --nav-muted: oklch(70% 0.02 291);
+  --call: oklch(70.6% 0.1 179);
+  --call-foreground: oklch(25% 0.03 189);
   --background: oklch(0.129 0.042 264.695);
   --foreground: oklch(0.984 0.003 247.858);
   --card: oklch(0.208 0.042 265.755);
@@ -209,3 +221,5 @@
 .social-facebook { color: oklch(56% 0.2 260); background: oklch(96% 0.02 250); }
 .social-instagram { color: oklch(61% 0.2 15); background: oklch(96% 0.02 10); }
 .social-x { color: var(--foreground); background: var(--muted); }
+
+.footer-rule { background: linear-gradient(90deg, transparent, var(--call), transparent); opacity: .6; }
